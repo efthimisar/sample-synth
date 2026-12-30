@@ -1,0 +1,12 @@
+<meta charset=utf-8><body style="margin:0"><script>
+// Draws the S88 pictures. ?p=left1..4 | right1..4 | sound1..4 | level1..4
+const BG='#111319',C=['#d9774b','#4f9a8c','#d6a544','#aeb4c2'],p=location.search.slice(3),k=+p.slice(-1)-1,t=p.slice(0,-1);
+const shape=[.25,.45,.7,.55,.9,1,.8,.6,.75,.5,.35,.2];
+const wave=(y,h,a,c,o)=>shape.map((v,i)=>{const H=Math.max(4,h*v*a);return`<rect x="${7+i*8}" y="${y+(h-H)/2}" width="5" height="${H}" rx="2.5" fill="${c}" opacity="${o}"/>`}).join('');
+const tx=(x,y,s,t,c)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="middle" font-family="Carlito" font-weight="700">${t}</text>`;
+const arr=(x,y,d)=>`<path d="M${x-d*3} ${y-6}l${d*6} 6l${-d*6} 6" fill="none" stroke="${C[k]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+let s='',W=480,H=237;
+if(t=='left'){s=`<rect width="480" height="237" fill="${BG}"/>`;for(let i=0;i<4;i++)s+=(i==k?`<rect x="${i*120+3}" width="114" height="237" rx="8" fill="${C[i]}" opacity=".2"/>`:'')+`<rect x="${i*120+3}" y="0" width="114" height="${i==k?7:3}" rx="1.5" fill="${C[i]}" opacity="${i==k?1:.45}"/>`}
+if(t=='right')s=`<rect width="480" height="237" fill="${BG}"/><rect width="480" height="7" fill="${C[k]}"/>`;
+if(t=='sound'||t=='level'){W=110;H=7936;for(let f=0;f<64;f++)s+=`<g transform="translate(0 ${f*124})">`+(t=='sound'?wave(0,96,1,C[k],1)+arr(43,112,-1)+arr(67,112,1):wave(0,96,1,C[k],.16)+(f?wave(0,96,f/63,C[k],1):'')+tx(55,119,17,'LEVEL','#aeb4c2'))+'</g>'}
+document.body.innerHTML=`<svg width="${W}" height="${H}" style="display:block">${s}</svg>`</script>

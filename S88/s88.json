@@ -1,0 +1,55 @@
+{
+ "format": 1,
+ "match": "name",
+ "valueY": 218,
+ "pages": [
+  {
+   "name": "1",
+   "left": "left1.png",
+   "right": "right1.png",
+   "params": [
+    "Sound 1",
+    "Sound 2",
+    "Sound 3",
+    "Sound 4",
+    "Level 1"
+   ]
+  },
+  {
+   "name": "2",
+   "left": "left2.png",
+   "right": "right2.png",
+   "params": [
+    "Sound 1",
+    "Sound 2",
+    "Sound 3",
+    "Sound 4",
+    "Level 2"
+   ]
+  },
+  {
+   "name": "3",
+   "left": "left3.png",
+   "right": "right3.png",
+   "params": [
+    "Sound 1",
+    "Sound 2",
+    "Sound 3",
+    "Sound 4",
+    "Level 3"
+   ]
+  },
+  {
+   "name": "4",
+   "left": "left4.png",
+   "right": "right4.png",
+   "params": [
+    "Sound 1",
+    "Sound 2",
+    "Sound 3",
+    "Sound 4",
+    "Level 4"
+   ]
+  }
+ ]
+}
