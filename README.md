@@ -1,4 +1,4 @@
-# Sample Synth (placeholder name)
+# Sample Synth
 
 Prisma Audio. Four samples played together from the keys. Features are added one at a time; each is approved by ear before the next.
 
